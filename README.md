@@ -86,6 +86,8 @@ Implemented:
 * Dynamic question counter
 * Game session state management with score tracking
 * Dynamic difficulty progression based on player score
+* Difficulty progression separated from operation availability
+* Progressive operand scaling within each difficulty level
 * Exact division generation
 * Difficulty selection integrated into gameplay
 * MVVM architecture implementation

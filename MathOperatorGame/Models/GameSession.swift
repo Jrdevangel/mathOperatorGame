@@ -7,11 +7,15 @@ struct GameSession: Codable {
     
     private(set) var score = 0
     private(set) var questionsAnswered = 0
+    private(set) var attempts = 0
     private(set) var correctAnswers = 0
     private(set) var currentStreak = 0
     private(set) var bestStreak = 0
-
+    
     mutating func registerCorrectAnswer() {
+        
+        attempts += 1
+        
         score += 1
         questionsAnswered += 1
         correctAnswers += 1
@@ -25,24 +29,26 @@ struct GameSession: Codable {
     
     mutating func registerIncorrectAnswer() {
         
-        questionsAnswered += 1
+        attempts += 1
         currentStreak = 0
+        questionsAnswered += 1
     }
     
     var accuracy: Double {
         
-        guard questionsAnswered > 0 else {
+        guard attempts > 0 else {
             return 0
         }
         
-        return Double(correctAnswers) / Double(questionsAnswered)
+        return Double(correctAnswers) / Double(attempts)
     }
     
-    var currentQuestionNumber: Int {
-        questionsAnswered + 1
+        var currentQuestionNumber: Int {
+            questionsAnswered + 1
+            
+        }
+        
+        var isFinished: Bool {
+            questionsAnswered >= Self.maxQuestions
+        }
     }
-    
-    var isFinished: Bool {
-        questionsAnswered >= Self.maxQuestions
-    }
-}

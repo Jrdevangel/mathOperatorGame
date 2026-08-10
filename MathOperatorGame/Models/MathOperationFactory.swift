@@ -1,36 +1,65 @@
 struct MathOperationFactory {
 
-    static func generate(score: Int = 0) -> MathOperation {
+    static func generate(
+        difficulty: Difficulty,
+        progression: Int = 0
+    ) -> MathOperation {
 
         let maxNumber: Int
-        let availableOperations: [OperationType]
 
-        switch score {
-
-        case 0..<5:
+        switch progression {
+        
+        case 0:
             maxNumber = 10
-            availableOperations = [.addition, .subtraction]
-
-        case 5..<10:
+            
+        case 1:
             maxNumber = 20
+            
+        case 2:
+            maxNumber = 30
+
+        case 3:
+            maxNumber = 50
+        
+        default:
+            maxNumber = 100
+        }
+        
+        let availableOperations: [OperationType]
+        
+        switch difficulty {
+            
+        case .easy:
+            availableOperations = [
+                .addition,
+                .subtraction
+            ]
+            
+        case .medium:
             availableOperations = [
                 .addition,
                 .subtraction,
                 .multiplication
             ]
-
-        case 10..<20:
-            maxNumber = 50
-            availableOperations = OperationType.allCases
-
-        default:
-            maxNumber = 100
+           
+        case .advanced:
             availableOperations = OperationType.allCases
         }
-
+        
         let operationType = availableOperations.randomElement()!
 
         switch operationType {
+
+        case .subtraction:
+            
+            let firstNumber = Int.random(in: 1...maxNumber)
+            let secondNumber = Int.random(in: 1...firstNumber)
+            
+            return MathOperation(
+                firstNumber: firstNumber,
+                secondNumber: secondNumber,
+                operationType: .subtraction
+            )
 
         case .division:
 

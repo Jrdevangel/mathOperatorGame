@@ -30,7 +30,8 @@ class GameViewModel {
         )
         
         self.operation = MathOperationFactory.generate(
-            score: difficulty.initialScore
+            difficulty: difficulty,
+            progression: 0
         )
     }
     
@@ -74,13 +75,31 @@ class GameViewModel {
             isCorrect = false
             
             session.registerIncorrectAnswer()
+            
+            if session.isFinished {
+                
+                playerManager.register(
+                    session: session
+                )
+                
+                gameHistoryManager.register(
+                    session: session
+                )
+                
+                state = .finished
+                
+            } else {
+                
+                generateNextOperation()
+            }
         }
     }
     
     private func generateNextOperation() {
         
         operation = MathOperationFactory.generate(
-            score: difficulty.initialScore + session.score
+            difficulty: difficulty,
+            progression: session.score / 3
         )
     }
     
@@ -91,7 +110,8 @@ class GameViewModel {
         )
         
         operation = MathOperationFactory.generate(
-            score: difficulty.initialScore
+            difficulty: difficulty,
+            progression: 0
         )
         
         state = .playing
