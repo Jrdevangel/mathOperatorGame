@@ -61,17 +61,28 @@ struct MathOperationFactory {
                 operationType: .subtraction
             )
 
-        case .division:
+        case .multiplication:
 
+            let firstNumber = Int.random(in: 1...maxNumber)
+            let secondNumber = Int.random(in: 1...maxNumber)
+
+            return MathOperation(
+                firstNumber: firstNumber,
+                secondNumber: secondNumber,
+                operationType: .multiplication
+            )
+
+        case .division:
+            
             let divisor = Int.random(in: 1...10)
             let quotient = Int.random(in: 1...maxNumber)
-
+            
             return MathOperation(
                 firstNumber: divisor * quotient,
                 secondNumber: divisor,
                 operationType: .division
             )
-
+            
         default:
 
             return MathOperation(

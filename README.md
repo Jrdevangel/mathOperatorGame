@@ -90,6 +90,10 @@ Implemented:
 * Progressive operand scaling within each difficulty level
 * Exact division generation
 * Difficulty selection integrated into gameplay
+* Easy arithmetic difficulty fully implemented and tested
+* Medium arithmetic difficulty implemented
+* Medium difficulty supporting addition, subtraction, and multiplication
+* Medium difficulty tested on a physical iPhone device
 * MVVM architecture implementation
 * GameViewModel separation from SwiftUI views
 * Reactive state management using Observation framework
@@ -170,4 +174,4 @@ Implemented:
 
 ## Project Status
 
-Currently in early development with a complete arithmetic game flow featuring difficulty selection, question generation, answer validation, score tracking, persistent player statistics using UserDefaults, a shared player state across the application, a dedicated statistics screen, an achievements screen with reusable SwiftUI components, and an integrated game history accessible from the statistics screen. The project follows an MVVM architecture separating business logic from the SwiftUI presentation layer and includes persistent game session storage, providing the foundation for advanced statistics, match history, and future cloud synchronization.
+Currently in early development with a complete arithmetic game flow featuring Easy and Medium difficulty levels, question generation, answer validation, score tracking, persistent player statistics using UserDefaults, a shared player state across the application, a dedicated statistics screen, an achievements screen with reusable SwiftUI components, and an integrated game history accessible from the statistics screen. The project follows an MVVM architecture separating business logic from the SwiftUI presentation layer and includes persistent game session storage, providing the foundation for advanced statistics, match history, and future cloud synchronization.
