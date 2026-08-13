@@ -71,7 +71,7 @@ class GameViewModel {
             
         } else {
             
-            feedback = "❌ Incorrect. Try again!"
+            feedback = "❌ Incorrect."
             isCorrect = false
             
             session.registerIncorrectAnswer()

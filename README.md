@@ -94,6 +94,10 @@ Implemented:
 * Medium arithmetic difficulty implemented
 * Medium difficulty supporting addition, subtraction, and multiplication
 * Medium difficulty tested on a physical iPhone device
+* Medium difficulty arithmetic generation rules hardened
+* Medium difficulty minimum operand constraints
+* Medium difficulty multiplication operand scaling
+* Simplified incorrect answer feedback
 * MVVM architecture implementation
 * GameViewModel separation from SwiftUI views
 * Reactive state management using Observation framework
