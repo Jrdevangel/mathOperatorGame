@@ -2,7 +2,6 @@ enum Difficulty: String, CaseIterable, Codable {
 
     case easy
     case medium
-    case advanced
 
     var title: String {
 
@@ -13,9 +12,6 @@ enum Difficulty: String, CaseIterable, Codable {
 
         case .medium:
             return "Medium"
-
-        case .advanced:
-            return "Advanced"
         }
     }
 
@@ -28,9 +24,6 @@ enum Difficulty: String, CaseIterable, Codable {
 
         case .medium:
             return 5
-
-        case .advanced:
-            return 10
         }
     }
 }

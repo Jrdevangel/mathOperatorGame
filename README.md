@@ -20,12 +20,11 @@ MathOperatorGame/
     │   ├── MathOperationFactory.swift
     │   ├── OperationType.swift
     │   ├── Player.swift
-    │   ├── PlayerManager.swift
     │   └── SavedGameSession.swift
     │
     ├── ViewModels/
-    │   └── GameViewModel.swift
-    │
+    │   ├── GameViewModel.swift
+    │   └── PlayerViewModel.swift
     ├── Views/
     │   ├── WelcomeView.swift
     │   ├── LearningAreasView.swift
@@ -45,12 +44,16 @@ MathOperatorGame/
 
 ## Features
 
-Current arithmetic operations:
+Current playable arithmetic operations:
 
+### Easy
+* Addition
+* Subtraction
+
+### Medium
 * Addition
 * Subtraction
 * Multiplication
-* Division (exact integer results)
 
 ## Technologies
 
@@ -93,15 +96,36 @@ Implemented:
 * Easy arithmetic difficulty fully implemented and tested
 * Medium arithmetic difficulty implemented
 * Medium difficulty supporting addition, subtraction, and multiplication
-* Medium difficulty tested on a physical iPhone device
 * Medium difficulty arithmetic generation rules hardened
 * Medium difficulty minimum operand constraints
 * Medium difficulty multiplication operand scaling
 * Simplified incorrect answer feedback
-* MVVM architecture implementation
-* GameViewModel separation from SwiftUI views
-* Reactive state management using Observation framework
-* Player model
+
+### Architecture
+
+* MVVM architecture implemented
+* GameViewModel responsible for gameplay state and game logic coordination
+* PlayerViewModel responsible for shared player state and UserDefaults persistence
+* Dependency injection between SwiftUI views and view models
+* Reactive state management using the Observation framework
+* GameViewModel separated from SwiftUI views
+* Shared PlayerViewModel propagated through the application
+
+### Player and Progression
+
+* Player model implemented
+* Global player statistics tracking
+* Best score tracking per difficulty
+* Global accuracy calculation
+* Player session registration
+* Automatic player statistics registration after completed games
+* Automatic player loading at application startup
+* Automatic player saving after completed games
+* Player level system foundation
+* Experience system foundation
+
+### Gameplay
+
 * MathOperation model
 * OperationType enum
 * Automatic answer calculation logic
@@ -109,57 +133,40 @@ Implemented:
 * GameSession model implemented for game state management, statistics tracking, accuracy calculation, and streak management
 * GameState enum implemented for controlling game lifecycle states
 * Game session completion detection with question limits
+* Static game configuration for maximum question count
+
+### Results and Navigation
+
 * ResultView implemented for displaying final game statistics
 * Final score summary
 * Selected difficulty displayed on the result screen
 * Accuracy percentage display
 * Correct answers summary
 * Best streak statistics display
-* ResultView integrated into the arithmetic game flow
-* Game lifecycle management and navigation between active gameplay and final results
 * Play Again functionality implemented
-* Result screen action handling
-* Game session restart flow
-* Result screen action buttons
-* Play Again and Back to Menu user actions
+* Back to Menu functionality implemented
 * NavigationStack-based game flow
 * Result screen dismissal returning to difficulty selection
-* Difficulty displayed on the result screen
-* Player model redesigned for persistent statistics
-* Global player statistics tracking
-* Best score tracking per difficulty
-* Global accuracy calculation
-* Player session registration
-* PlayerManager implemented for shared player state
-* Shared PlayerManager integration
-* Automatic player statistics registration after completed games
-* Dependency injection of shared player state
-* Player persistence using UserDefaults
-* Automatic player loading at application startup
-* Automatic player saving after completed games
+
+### Statistics and Achievements
+
 * StatisticsView implemented
 * Statistics screen integrated into the main navigation
-* Shared player propagated across the application
-* Persistent player statistics available from the home screen
 * Achievement model implemented
 * AchievementManager implemented
 * Achievement evaluation system
 * Achievements integrated into the statistics screen
-* Achievement status visualization (locked and unlocked)
+* Achievement status visualization
 * Reusable AchievementRow SwiftUI component
 * Dedicated AchievementsView screen
-* NavigationStack-based achievements navigation
-* Sample achievement data for SwiftUI previews
 * Achievement progress tracking model
 * Goal-based achievement structure
-* Achievement progress visualization using ProgressView
 * Numerical achievement progress display
-* Player level system foundation
-* Experience system foundation
-* Difficulty model updated with Codable support
-* GameSession model updated with Codable support
-* Static game configuration for maximum question count
-* SavedGameSession model implemented as the foundation for persistent game history
+* Achievement progress visualization using ProgressView
+
+### Game History
+
+* SavedGameSession model implemented
 * Game history architecture foundation
 * GameHistoryManager implemented
 * Persistent game history management
@@ -171,11 +178,16 @@ Implemented:
 * Reusable GameHistoryRow SwiftUI component
 * Game history integrated into the statistics screen
 * Navigation from StatisticsView to GameHistoryView
-
 ## Planned
 
 * Android version
 
 ## Project Status
 
-Currently in early development with a complete arithmetic game flow featuring Easy and Medium difficulty levels, question generation, answer validation, score tracking, persistent player statistics using UserDefaults, a shared player state across the application, a dedicated statistics screen, an achievements screen with reusable SwiftUI components, and an integrated game history accessible from the statistics screen. The project follows an MVVM architecture separating business logic from the SwiftUI presentation layer and includes persistent game session storage, providing the foundation for advanced statistics, match history, and future cloud synchronization.
+The project follows an MVVM architecture separating data models, application state, business logic coordination, and SwiftUI presentation views.
+
+GameViewModel manages the active game session and coordinates gameplay logic.
+
+PlayerViewModel manages shared player state and UserDefaults persistence across the application.
+
+SwiftUI views receive their dependencies through initializer-based dependency injection, allowing shared state to remain consistent across navigation flows.

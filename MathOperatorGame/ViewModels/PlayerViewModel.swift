@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 @Observable
-final class PlayerManager {
+final class PlayerViewModel {
 
     private let playerKey = "player"
     private let defaults = UserDefaults.standard
@@ -18,7 +18,6 @@ final class PlayerManager {
     }
 
     func register(session: GameSession) {
-
         didLevelUp = player.register(
             session: session
         )
@@ -27,7 +26,6 @@ final class PlayerManager {
     }
 
     private func loadPlayer() {
-
         guard
             let data = defaults.data(
                 forKey: playerKey
@@ -44,7 +42,6 @@ final class PlayerManager {
     }
 
     private func savePlayer() {
-
         guard
             let data = try? JSONEncoder().encode(
                 player

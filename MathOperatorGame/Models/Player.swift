@@ -13,9 +13,7 @@ struct Player: Codable {
     private(set) var bestScoreEasy = 0
     
     private(set) var bestScoreMedium = 0
-    
-    private(set) var bestScoreAdvanced = 0
-    
+        
     private(set) var bestStreak = 0
     
     private(set) var level = 1
@@ -59,9 +57,6 @@ struct Player: Codable {
             
         case .medium:
             bestScoreMedium = max(bestScoreMedium, session.score)
-            
-        case .advanced:
-            bestScoreAdvanced = max(bestScoreAdvanced, session.score)
         }
         
         return addExperience(

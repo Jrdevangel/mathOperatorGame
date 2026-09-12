@@ -3,7 +3,7 @@ import SwiftUI
 struct ContentView: View {
 
     @State
-    private var playerManager = PlayerManager()
+    private var playerViewModel = PlayerViewModel()
 
     @State
     private var gameHistoryManager = GameHistoryManager()
@@ -11,7 +11,7 @@ struct ContentView: View {
     var body: some View {
 
         WelcomeView(
-            playerManager: playerManager,
+            playerViewModel: playerViewModel,
             gameHistoryManager: gameHistoryManager
         )
     }

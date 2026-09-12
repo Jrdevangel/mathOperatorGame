@@ -2,7 +2,7 @@ import SwiftUI
 
 struct LearningAreasView: View {
     
-    let playerManager: PlayerManager
+    let playerViewModel: PlayerViewModel
     let gameHistoryManager: GameHistoryManager
     
     var body: some View {
@@ -18,7 +18,7 @@ struct LearningAreasView: View {
             
             NavigationLink(
                 destination: ArithmeticView(
-                    playerManager: playerManager,
+                    playerViewModel: playerViewModel,
                     gameHistoryManager: gameHistoryManager
                 )
             ) {
@@ -95,7 +95,7 @@ struct LearningAreaRow: View {
 #Preview {
     NavigationStack {
         LearningAreasView(
-            playerManager: PlayerManager(),
+            playerViewModel: PlayerViewModel(),
             gameHistoryManager: GameHistoryManager()
         )
     }

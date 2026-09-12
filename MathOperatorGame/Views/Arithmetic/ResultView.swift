@@ -3,8 +3,8 @@ import SwiftUI
 struct ResultView: View {
 
     let session: GameSession
-    let playerManager: PlayerManager
-
+    let playerViewModel: PlayerViewModel
+    
     let onPlayAgain: () -> Void
     let onBackToMenu: () -> Void
 
@@ -57,7 +57,7 @@ struct ResultView: View {
         }
         .padding()
         .onAppear {
-            showLevelUpAlert = playerManager.didLevelUp
+            showLevelUpAlert = playerViewModel.didLevelUp
         }
         .alert(
             "Level Up!",
@@ -65,25 +65,24 @@ struct ResultView: View {
         ) {
 
             Button("Continue") {
-                playerManager.didLevelUp = false
+                playerViewModel.didLevelUp = false
             }
 
         } message: {
 
             Text(
-                "Congratulations! You reached level \(playerManager.player.level)."
+                "Congratulations! You reached level \(playerViewModel.player.level)"
             )
         }
     }
 }
 
 #Preview {
-
     ResultView(
         session: GameSession(
             difficulty: .easy
         ),
-        playerManager: PlayerManager(),
+        playerViewModel: PlayerViewModel(),
         onPlayAgain: {},
         onBackToMenu: {}
     )

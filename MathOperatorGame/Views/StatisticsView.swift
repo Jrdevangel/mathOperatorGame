@@ -2,7 +2,7 @@ import SwiftUI
 
 struct StatisticsView: View {
     
-    let playerManager: PlayerManager
+    let playerViewModel: PlayerViewModel
     let gameHistoryManager: GameHistoryManager
     
     var body: some View {
@@ -11,24 +11,24 @@ struct StatisticsView: View {
             
             Section("Player") {
                 
-                Text(playerManager.player.name)
+                Text(playerViewModel.player.name)
             }
             
             Section("Progression") {
                 
                 LabeledContent(
                     "Level",
-                    value: "\(playerManager.player.level)"
+                    value: "\(playerViewModel.player.level)"
                 )
                 
                 LabeledContent(
                     "Experience",
-                    value: "\(playerManager.player.experience) / \(playerManager.player.experienceRequired)"
+                    value: "\(playerViewModel.player.experience) / \(playerViewModel.player.experienceRequired)"
                 )
                 
                 ProgressView(
-                    value: Double(playerManager.player.experience),
-                    total: Double(playerManager.player.experienceRequired)
+                    value: Double(playerViewModel.player.experience),
+                    total: Double(playerViewModel.player.experienceRequired)
                 )
             }
             
@@ -36,17 +36,17 @@ struct StatisticsView: View {
                 
                 LabeledContent(
                     "Games Played",
-                    value: "\(playerManager.player.totalGamesPlayed)"
+                    value: "\(playerViewModel.player.totalGamesPlayed)"
                 )
                 
                 LabeledContent(
                     "Accuracy",
-                    value: "\(playerManager.player.accuracyPercentage)%"
+                    value: "\(playerViewModel.player.accuracyPercentage)%"
                 )
                 
                 LabeledContent(
                     "Best Streak",
-                    value: "\(playerManager.player.bestStreak)"
+                    value: "\(playerViewModel.player.bestStreak)"
                 )
             }
             
@@ -54,28 +54,23 @@ struct StatisticsView: View {
                 
                 LabeledContent(
                     "Easy",
-                    value: "\(playerManager.player.bestScoreEasy)"
+                    value: "\(playerViewModel.player.bestScoreEasy)"
                 )
                 
                 LabeledContent(
                     "Medium",
-                    value: "\(playerManager.player.bestScoreMedium)"
-                )
-                
-                LabeledContent(
-                    "Advanced",
-                    value: "\(playerManager.player.bestScoreAdvanced)"
+                    value: "\(playerViewModel.player.bestScoreMedium)"
                 )
             }
             
             Section("History") {
-
+                
                 NavigationLink(
                     destination: GameHistoryView(
                         gameHistoryManager: gameHistoryManager
                     )
                 ) {
-
+                    
                     Label(
                         "Game History",
                         systemImage: "clock.arrow.circlepath"
@@ -87,7 +82,7 @@ struct StatisticsView: View {
                 
                 ForEach(
                     AchievementManager.achievements(
-                        for: playerManager.player
+                        for: playerViewModel.player
                     )
                 ) { achievement in
                     
@@ -99,13 +94,12 @@ struct StatisticsView: View {
         }
         .navigationTitle("Statistics")
     }
-
 }
 
 #Preview {
     NavigationStack {
         StatisticsView(
-            playerManager: PlayerManager(),
+            playerViewModel: PlayerViewModel(),
             gameHistoryManager: GameHistoryManager()
         )
     }

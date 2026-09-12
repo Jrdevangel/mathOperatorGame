@@ -2,8 +2,7 @@ import SwiftUI
 
 struct ArithmeticView: View {
     
-    let playerManager: PlayerManager
-    
+    let playerViewModel: PlayerViewModel
     let gameHistoryManager: GameHistoryManager
     
     var body: some View {
@@ -23,7 +22,7 @@ struct ArithmeticView: View {
             NavigationLink(
                 destination: GameView(
                     difficulty: .easy,
-                    playerManager: playerManager,
+                    playerViewModel: playerViewModel,
                     gameHistoryManager: gameHistoryManager
                 )
             ) {
@@ -35,23 +34,11 @@ struct ArithmeticView: View {
             NavigationLink(
                 destination: GameView(
                     difficulty: .medium,
-                    playerManager: playerManager,
+                    playerViewModel: playerViewModel,
                     gameHistoryManager: gameHistoryManager
                 )
             ) {
                 Text("Medium")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-
-            NavigationLink(
-                destination: GameView(
-                    difficulty: .advanced,
-                    playerManager: playerManager,
-                    gameHistoryManager: gameHistoryManager
-                )
-            ) {
-                Text("Advanced")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -67,7 +54,7 @@ struct ArithmeticView: View {
 #Preview {
     NavigationStack {
         ArithmeticView(
-            playerManager: PlayerManager(),
+            playerViewModel: PlayerViewModel(),
             gameHistoryManager: GameHistoryManager()
         )
     }

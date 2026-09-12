@@ -4,7 +4,7 @@ import Observation
 class GameViewModel {
     
     let difficulty: Difficulty
-    let playerManager: PlayerManager
+    let playerViewModel: PlayerViewModel
     let gameHistoryManager: GameHistoryManager
     
     var session: GameSession
@@ -17,12 +17,12 @@ class GameViewModel {
     
     init(
         difficulty: Difficulty,
-        playerManager: PlayerManager,
+        playerViewModel: PlayerViewModel,
         gameHistoryManager: GameHistoryManager
     ) {
         
         self.difficulty = difficulty
-        self.playerManager = playerManager
+        self.playerViewModel = playerViewModel
         self.gameHistoryManager = gameHistoryManager
         
         self.session = GameSession(
@@ -50,48 +50,31 @@ class GameViewModel {
             
             session.registerCorrectAnswer()
             
-            if session.isFinished {
-                
-                playerManager.register(
-                    session: session
-                )
-                
-                gameHistoryManager.register(
-                    session: session
-                )
-                
-                state = .finished
-                
-            } else {
-                
-                generateNextOperation()
-            }
-            
-            answer = ""
-            
         } else {
             
             feedback = "❌ Incorrect."
             isCorrect = false
             
             session.registerIncorrectAnswer()
+        }
+        
+        answer = ""
+        
+        if session.isFinished {
             
-            if session.isFinished {
-                
-                playerManager.register(
-                    session: session
-                )
-                
-                gameHistoryManager.register(
-                    session: session
-                )
-                
-                state = .finished
-                
-            } else {
-                
-                generateNextOperation()
-            }
+            playerViewModel.register(
+                session: session
+            )
+            
+            gameHistoryManager.register(
+                session: session
+            )
+            
+            state = .finished
+            
+        } else {
+            
+            generateNextOperation()
         }
     }
     

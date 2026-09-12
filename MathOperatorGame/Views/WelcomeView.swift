@@ -2,7 +2,7 @@ import SwiftUI
 
 struct WelcomeView: View {
     
-    let playerManager: PlayerManager
+    let playerViewModel: PlayerViewModel
     let gameHistoryManager: GameHistoryManager
     
     var body: some View {
@@ -17,7 +17,7 @@ struct WelcomeView: View {
                     
                     NavigationLink(
                         destination: StatisticsView(
-                            playerManager: playerManager,
+                            playerViewModel: playerViewModel,
                             gameHistoryManager: gameHistoryManager
                         )
                     ) {
@@ -44,7 +44,7 @@ struct WelcomeView: View {
                 
                 NavigationLink(
                     destination: LearningAreasView(
-                        playerManager: playerManager,
+                        playerViewModel: playerViewModel,
                         gameHistoryManager: gameHistoryManager
                     )
                 ) {
@@ -65,7 +65,7 @@ struct WelcomeView: View {
         
 #Preview {
     WelcomeView(
-        playerManager: PlayerManager(),
+        playerViewModel: PlayerViewModel(),
         gameHistoryManager: GameHistoryManager()
     )
 }

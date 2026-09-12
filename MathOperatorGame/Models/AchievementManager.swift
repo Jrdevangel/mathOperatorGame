@@ -1,9 +1,9 @@
 import Foundation
 
 struct AchievementManager {
-
+    
     static func achievements(for player: Player) -> [Achievement] {
-
+        
         [
             firstGameAchievement(for: player),
             mathApprenticeAchievement(for: player),
@@ -12,11 +12,11 @@ struct AchievementManager {
             arithmeticExpertAchievement(for: player)
         ]
     }
-
+    
     private static func firstGameAchievement(
         for player: Player
     ) -> Achievement {
-
+        
         Achievement(
             id: "first_game",
             title: "First Game",
@@ -26,11 +26,11 @@ struct AchievementManager {
             isUnlocked: player.totalGamesPlayed >= 1
         )
     }
-
+    
     private static func mathApprenticeAchievement(
         for player: Player
     ) -> Achievement {
-
+        
         Achievement(
             id: "math_apprentice",
             title: "Math Apprentice",
@@ -40,11 +40,11 @@ struct AchievementManager {
             isUnlocked: player.totalGamesPlayed >= 10
         )
     }
-
+    
     private static func accuratePlayerAchievement(
         for player: Player
     ) -> Achievement {
-
+        
         Achievement(
             id: "accurate_player",
             title: "Accurate Player",
@@ -57,11 +57,11 @@ struct AchievementManager {
             isUnlocked: player.globalAccuracy >= 0.90
         )
     }
-
+    
     private static func streakMasterAchievement(
         for player: Player
     ) -> Achievement {
-
+        
         Achievement(
             id: "streak_master",
             title: "Streak Master",
@@ -74,21 +74,21 @@ struct AchievementManager {
             isUnlocked: player.bestStreak >= 20
         )
     }
-
+    
     private static func arithmeticExpertAchievement(
         for player: Player
     ) -> Achievement {
-
+        
         Achievement(
             id: "arithmetic_expert",
             title: "Arithmetic Expert",
-            description: "Score 100 points on Easy difficulty.",
+            description: "Score 90 points in Easy difficulty.",
             progress: min(
                 player.bestScoreEasy,
-                100
+                90
             ),
-            goal: 100,
-            isUnlocked: player.bestScoreEasy >= 100
+            goal: 90,
+            isUnlocked: player.bestScoreEasy >= 90
         )
     }
 }

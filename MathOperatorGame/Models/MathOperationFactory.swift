@@ -41,9 +41,6 @@ struct MathOperationFactory {
                 .subtraction,
                 .multiplication
             ]
-
-        case .advanced:
-            availableOperations = OperationType.allCases
         }
 
         let operationType = availableOperations.randomElement()!
@@ -71,8 +68,13 @@ struct MathOperationFactory {
                 )
             }
 
-            let firstNumber = Int.random(in: 1...maxNumber)
-            let secondNumber = Int.random(in: 1...firstNumber)
+            let firstNumber = Int.random(
+                in: 1...maxNumber
+            )
+
+            let secondNumber = Int.random(
+                in: 1...firstNumber
+            )
 
             return MathOperation(
                 firstNumber: firstNumber,
@@ -125,8 +127,13 @@ struct MathOperationFactory {
 
         case .division:
 
-            let divisor = Int.random(in: 1...10)
-            let quotient = Int.random(in: 1...maxNumber)
+            let divisor = Int.random(
+                in: 1...10
+            )
+
+            let quotient = Int.random(
+                in: 1...maxNumber
+            )
 
             return MathOperation(
                 firstNumber: divisor * quotient,
@@ -134,11 +141,14 @@ struct MathOperationFactory {
                 operationType: .division
             )
 
-        default:
+        case .addition:
 
             if difficulty == .medium {
 
-                let minimumNumber = max(3, maxNumber / 3)
+                let minimumNumber = max(
+                    3,
+                    maxNumber / 3
+                )
 
                 return MathOperation(
                     firstNumber: Int.random(
@@ -147,14 +157,18 @@ struct MathOperationFactory {
                     secondNumber: Int.random(
                         in: minimumNumber...maxNumber
                     ),
-                    operationType: operationType
+                    operationType: .addition
                 )
             }
 
             return MathOperation(
-                firstNumber: Int.random(in: 1...maxNumber),
-                secondNumber: Int.random(in: 1...maxNumber),
-                operationType: operationType
+                firstNumber: Int.random(
+                    in: 1...maxNumber
+                ),
+                secondNumber: Int.random(
+                    in: 1...maxNumber
+                ),
+                operationType: .addition
             )
         }
     }
